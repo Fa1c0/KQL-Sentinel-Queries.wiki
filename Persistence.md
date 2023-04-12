@@ -22,7 +22,7 @@ This query will return the process command line. <br />
 
 Alternatively we can search for logs where taskeng.exe is the parent process file.
 
-DeviceProcessEvents
+**DeviceProcessEvents <br />**
 **//| where DeviceName contains ""// Hostname that you are investigating here <br />**
 **| where InitiatingProcessParentFileName contains "taskeng.exe" <br />**
 **| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
