@@ -22,4 +22,4 @@ This query will return the process command line. <br />
 
 ## Svchost.exe
 
-From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for the Task Scheduler service. Each time a task runs the exec is a child of svchost.exe -k netsvcs -p -s Schedule. We therefore search for processes that have this as their parent process (the flags must match exactly).
+From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for the Task Scheduler service. Each time a task runs the exec is a child of _svchost.exe -k netsvcs -p -s Schedule_. We therefore search for processes that have this as their parent process (the flags must match exactly). <br />
