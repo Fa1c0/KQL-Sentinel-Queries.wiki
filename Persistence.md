@@ -32,3 +32,14 @@ Alternatively we can search for logs where taskeng.exe is the parent process fil
 
 From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for the Task Scheduler service. Each time a task runs the exec is a child of _svchost.exe -k netsvcs -p -s Schedule_. We therefore search for processes that have this as their parent process (the flags must match exactly). <br />
 
+**DeviceProcessEvents <br />**
+**//| where DeviceName contains "" // Host name that you are investigating here <br />**
+**| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p" <br />**
+**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+
+// Win 10 ver 1703 >
+**DeviceProcessEvents <br />**
+**//| where DeviceName contains "" // Host name that you are investigating here <br />**
+**| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p -s Schedule" <br />**
+**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+
