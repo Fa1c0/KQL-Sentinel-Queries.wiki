@@ -37,7 +37,7 @@ From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for t
 **| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p" <br />**
 **| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
 
-// Win 10 ver 1703 >
+**// Win 10 ver 1703 > <br />**
 **DeviceProcessEvents <br />**
 **//| where DeviceName contains "" // Host name that you are investigating here <br />**
 **| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p -s Schedule" <br />**
