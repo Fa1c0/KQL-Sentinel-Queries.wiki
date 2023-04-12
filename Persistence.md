@@ -1,8 +1,10 @@
 # About the Task Scheduler
 
-Attackers can abuse Windows task scheduler to run their chosen persistence mechanism on a recurring basis, thereby maintaining access. According to [Microsoft](https://learn.microsoft.com/en-us/windows/win32/taskschd/about-the-task-scheduler), task scheduler;
+Attackers can abuse Windows task scheduler to run their chosen persistence mechanism on a recurring basis, thereby maintaining access - see [MITRE](https://attack.mitre.org/techniques/T1053/) for TTPs. According to [Microsoft](https://learn.microsoft.com/en-us/windows/win32/taskschd/about-the-task-scheduler), task scheduler;
 
 _The Task Scheduler service allows you to perform automated tasks on a chosen computer. With this service, you can schedule any program to run at a convenient time for you or when a specific event occurs. The Task Scheduler monitors the time or event criteria that you choose and then executes the task when those criteria are met._
+
+The below queries can be used to search for persistence in Sentinel KQL logs.
 
 ## Taskeng.exe
 
