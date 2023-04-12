@@ -1,3 +1,9 @@
+# About the Task Scheduler
+
+Attackers can abuse Windows task scheduler to run their chosen persistence mechanism on a recurring basis, thereby maintaining access. According to [Microsoft](https://learn.microsoft.com/en-us/windows/win32/taskschd/about-the-task-scheduler), task scheduler;
+
+_The Task Scheduler service allows you to perform automated tasks on a chosen computer. With this service, you can schedule any program to run at a convenient time for you or when a specific event occurs. The Task Scheduler monitors the time or event criteria that you choose and then executes the task when those criteria are met._
+
 ## Taskeng.exe
 
 Taskeng.exe runs the Task Scheduler Service, a task-tracking utility belonging to the Windows Vista/7/8/10 operating systems. On older windows versions any task that runs will spawn a “taskeng.exe” (short for Task Engine) process and the “taskeng.exe” process will spawn the executable(s) requested by the task. The below query will return the command line process but you will need to resolve the GUID. We search for the following, where GUID represents the software being ran and must be resolved. <br />
