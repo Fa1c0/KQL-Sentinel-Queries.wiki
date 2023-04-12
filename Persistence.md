@@ -15,11 +15,20 @@ taskeng.exe {​​GUID}​​ [User SID]:[Domain]\[User Name] :[Options] <br />
 This query will return the process command line. <br />
 
 **DeviceProcessEvents <br />**
+**//| where DeviceName contains ""// Hostname that you are investigating here <br />**
 **| where ProcessCommandLine contains "taskeng.exe" <br />**
-**| where DeviceName contains // Target device here <br />**
 **| distinct TimeGenerated,AccountName,FolderPath,ProcessCommandLine <br />**
 **// taskeng.exe {​​​​​GUID}​​​​​ [User SID]:[Domain]\[User Name] :[Options] <br />**
+
+Alternatively we can search for logs where taskeng.exe is the parent process file.
+
+DeviceProcessEvents
+**//| where DeviceName contains ""// Hostname that you are investigating here <br />**
+**| where InitiatingProcessParentFileName contains "taskeng.exe" <br />**
+**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+
 
 ## Svchost.exe
 
 From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for the Task Scheduler service. Each time a task runs the exec is a child of _svchost.exe -k netsvcs -p -s Schedule_. We therefore search for processes that have this as their parent process (the flags must match exactly). <br />
+
