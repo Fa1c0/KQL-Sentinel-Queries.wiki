@@ -49,6 +49,6 @@ The schtask ultility is used to create or edit a job either locally or on a remo
 
 **DeviceProcessEvents <br />**
 **//| where DeviceName contains "" // Host name that you are investigating here <br />**
-**| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p" <br />**
-**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+**| where  InitiatingProcessCommandLine contains "schtasks.exe /create" <br />**
+**| distinct TimeGenerated,DeviceName,AccountName,InitiatingProcessCommandLine,ProcessCommandLine <br />**
 **// Syntax: schtasks /create /sc <scheduletype> /tn <taskname> /tr <taskrun> [/s <computer> [/u [<domain>\]<user> [/p <password>]]] [/ru {[<domain>\]<user> | system}] [/rp <password>] [/mo <modifier>] [/d <day>[,<day>...] | *] [/m <month>[,<month>...]] [/i <idletime>] [/st <starttime>] [/ri <interval>] [/rl <level>] [{/et <endtime> | /du <duration>} [/k]] [/sd <startdate>] [/ed <enddate>] [/it] [/np] [/z] [/f] <br />**
