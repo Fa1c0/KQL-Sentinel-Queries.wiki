@@ -1,4 +1,4 @@
-# About the Task Scheduler
+# About Task Scheduler
 
 Attackers can abuse Windows task scheduler to run their chosen persistence mechanism on a recurring basis, thereby maintaining access - see [MITRE](https://attack.mitre.org/techniques/T1053/) for TTPs. According to [Microsoft](https://learn.microsoft.com/en-us/windows/win32/taskschd/about-the-task-scheduler), task scheduler;
 
@@ -45,7 +45,7 @@ From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for t
 
 ## Schtasks Create
 
-The schtask ultility is used to create or edit a job either locally or on a remote computer. Microsoft provide a full list of the syntax  [here.](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) We are specifically looking for the /create parameter, where a task has been created from the command line and not via the GUI. Per MITRE'S [description](https://attack.mitre.org/techniques/T1053/005/) of sub technique T1035, attackers can use the  <br />
+The schtask ultility is used to create or edit a job either locally or on a remote computer. Microsoft provide a full list of the syntax  [here.](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) We are specifically looking for the /create parameter, where a task has been created from the command line and not via the GUI. Per MITRE'S [description](https://attack.mitre.org/techniques/T1053/005/) of sub technique T1035, schtask can be used for persistence, lateral movement or to run a process as another user. For Sentinel KQL we are specifially interested in looking for schtask scheduling tasks with /create. <br />
 
 **DeviceProcessEvents <br />**
 **//| where DeviceName contains "" // Host name that you are investigating here <br />**
