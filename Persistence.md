@@ -43,3 +43,12 @@ From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for t
 **| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p -s Schedule" <br />**
 **| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
 
+## Schtasks Create
+
+The schtask ultility is used to create or edit a job either locally or on a remote computer. Microsoft provide a full list of the syntax  [here.](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) We are specifically looking for the /create parameter, where a task has been created from the command line and not via the GUI. Per MITRE'S [description](https://attack.mitre.org/techniques/T1053/005/) of sub technique T1035, attackers can use the  <br />
+
+**DeviceProcessEvents <br />**
+**//| where DeviceName contains "" // Host name that you are investigating here <br />**
+**| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p" <br />**
+**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+**// Syntax: schtasks /create /sc <scheduletype> /tn <taskname> /tr <taskrun> [/s <computer> [/u [<domain>\]<user> [/p <password>]]] [/ru {[<domain>\]<user> | system}] [/rp <password>] [/mo <modifier>] [/d <day>[,<day>...] | *] [/m <month>[,<month>...]] [/i <idletime>] [/st <starttime>] [/ri <interval>] [/rl <level>] [{/et <endtime> | /du <duration>} [/k]] [/sd <startdate>] [/ed <enddate>] [/it] [/np] [/z] [/f] <br />**
