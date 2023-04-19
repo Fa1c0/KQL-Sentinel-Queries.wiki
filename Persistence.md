@@ -125,3 +125,9 @@ DeviceEvents
 Check the below reg key for suspicious services.
 
 **HKLM\SYSTEM\CurrentControlSet\Services <br />**
+
+# WMI Event Subscription
+
+**DeviceProcessEvents <br />**
+**| where InitiatingProcessFileName contains "wmic.exe" <br />**
+**| where ProcessCommandLine has_any("ActiveScriptEventConsumer","CommandLineEventConsumer") <br />**
