@@ -1,4 +1,4 @@
-# About Task Scheduler
+# Task Scheduler
 
 Attackers can abuse Windows task scheduler to run their chosen persistence mechanism on a recurring basis, thereby maintaining access - see [MITRE](https://attack.mitre.org/techniques/T1053/) for TTPs. According to [Microsoft](https://learn.microsoft.com/en-us/windows/win32/taskschd/about-the-task-scheduler), task scheduler;
 
@@ -52,3 +52,10 @@ The schtask ultility is used to create or edit a job either locally or on a remo
 **| where  InitiatingProcessCommandLine contains "schtasks.exe /create" <br />**
 **| distinct TimeGenerated,DeviceName,AccountName,InitiatingProcessCommandLine,ProcessCommandLine <br />**
 **// Syntax: schtasks /create /sc <scheduletype> /tn <taskname> /tr <taskrun> [/s <computer> [/u [<domain>\]<user> [/p <password>]]] [/ru {[<domain>\]<user> | system}] [/rp <password>] [/mo <modifier>] [/d <day>[,<day>...] | *] [/m <month>[,<month>...]] [/i <idletime>] [/st <starttime>] [/ri <interval>] [/rl <level>] [{/et <endtime> | /du <duration>} [/k]] [/sd <startdate>] [/ed <enddate>] [/it] [/np] [/z] [/f] <br />**
+
+## Artifacts
+
+Job files for scheduled tasks can be found in:<br />
+
+**C:\Windows\Tasks\<br />**
+**C:\Windows\System32\Tasks\<br />**
