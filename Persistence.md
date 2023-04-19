@@ -64,7 +64,17 @@ Job files for scheduled tasks can be found in:<br />
 
 Attackers can achieve persistence by using a registry run key to execute a program or by adding it to the startup folder. Per [Microsoft](https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys?redirectedfrom=MSDN), the Run registry key will run every time a user logs on or RunOnce for a single execution.
 
+## Reg Key Add
+
+The below query will detect Registry keys being added. Due to the volume of data returned it is best to specify a target machine.
+
+
+
 ## Artifacts
+
+The Startup folder will contain programs set to start on log on.
+
+**C:\Users\$username\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\ <br />**
 
 The below registry locations store Windows run keys, note they can be for either the user or machine.
 
