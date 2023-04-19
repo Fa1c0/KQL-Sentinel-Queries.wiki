@@ -68,6 +68,12 @@ Attackers can achieve persistence by using a registry run key to execute a progr
 
 The below query will detect Registry keys being added. Due to the volume of data returned it is best to specify a target machine.
 
+DeviceRegistryEvents
+**//| where DeviceName contains "" // Host name that you are investigating here <br />**
+** | where ActionType contains "RegistryValueSet" <br />**
+** | where RegistryKey contains "CurrentVersion\\Run" <br />**
+** | where RegistryKey !contains "CurrentVersion\\RunOnce" <br />**
+** | distinct TimeGenerated,InitiatingProcessAccountName,RegistryValueData,RegistryKey <br />**
 
 
 ## Artifacts
