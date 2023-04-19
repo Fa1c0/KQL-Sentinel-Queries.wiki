@@ -107,3 +107,11 @@ Lastly, the below can be used to specify service startup automatically on boot.
 
 Attackers can leverage services as a way to maintain persistence. By modifying existing services or creating new ones, an attacker can have a service run on boot that enables persistence. For further information see [MITRE](https://attack.mitre.org/techniques/T1543/003/). The following query looks for the creation of new services, which could be a sign of persistence.
 
+DeviceEvents
+**//| where DeviceName contains "" // Host name that you are investigating here <br />**
+**| where ActionType contains "ServiceInstalled" <br />**
+**| extend ServiceType_ = tostring(AdditionalFields.ServiceType) <br />**
+**| extend ServiceStartType_ = tostring(AdditionalFields.ServiceStartType) <br />**
+**| extend ServiceName_ = tostring(AdditionalFields.ServiceName) <br />**
+**| extend ServiceAccount_ = tostring(AdditionalFields.ServiceAccount) <br />**
+**| distinct TimeGenerated,DeviceName,ServiceAccount_,ServiceName_,ServiceType_,ServiceStartType_ <br />**
