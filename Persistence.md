@@ -60,7 +60,7 @@ Job files for scheduled tasks can be found in:<br />
 **C:\Windows\Tasks\ <br />**
 **C:\Windows\System32\Tasks\ <br />**
 
-# Registry Run Keys & Startup Folder
+# Reg Run Keys & Startup Folder
 
 Attackers can achieve persistence by using a registry run key to execute a program or by adding it to the startup folder. Per [Microsoft](https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys?redirectedfrom=MSDN), the Run registry key will run every time a user logs on or RunOnce for a single execution.
 
@@ -72,3 +72,10 @@ The below registry locations store Windows run keys, note they can be for either
 **HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnce <br />**
 **HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run <br />**
 **HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunOnce <br />**
+
+These can be used to specify startup folder files for persistence.
+
+**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders <br />**
+**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders <br />**
+**HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders <br />**
+**HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders <br />**
