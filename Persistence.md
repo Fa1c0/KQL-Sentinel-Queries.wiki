@@ -121,4 +121,4 @@ DeviceEvents
 **| distinct TimeGenerated,DeviceName,ServiceAccount_,ServiceName_,ServiceType_,ServiceStartType_ <br />**
 
 ## Artifacts
-** HKLM\SYSTEM\CurrentControlSet\Services <br />**
+**HKLM\SYSTEM\CurrentControlSet\Services <br />**
