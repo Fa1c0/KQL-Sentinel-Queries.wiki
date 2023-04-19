@@ -79,3 +79,10 @@ These can be used to specify startup folder files for persistence.
 **HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders <br />**
 **HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders <br />**
 **HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders <br />**
+
+Lastly, the below can be used to specify service startup automatically on boot.
+
+**HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce <br />**
+**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce <br />**
+**HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunServices <br />**
+**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServices <br />**
