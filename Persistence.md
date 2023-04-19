@@ -121,4 +121,7 @@ DeviceEvents
 **| distinct TimeGenerated,DeviceName,ServiceAccount_,ServiceName_,ServiceType_,ServiceStartType_ <br />**
 
 ## Artifacts
+
+Check the below reg key for suspicious services.
+
 **HKLM\SYSTEM\CurrentControlSet\Services <br />**
