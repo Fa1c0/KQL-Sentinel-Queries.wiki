@@ -102,3 +102,8 @@ Lastly, the below can be used to specify service startup automatically on boot.
 **HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce <br />**
 **HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunServices <br />**
 **HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServices <br />**
+
+# Windows Service
+
+Attackers can leverage services as a way to maintain persistence. By modifying existing services or creating new ones, an attacker can have a service run on boot that enables persistence. For further information see [MITRE](https://attack.mitre.org/techniques/T1543/003/). The following query looks for the creation of new services, which could be a sign of persistence.
+
