@@ -132,5 +132,13 @@ Windows Management Instrumentation can be used to maintain persistence by execut
 
 ## WMI Event Creation
 
+The query matches when a WMI EventFilter, EventConsumer, and FilterToConsumer binding are created by, indicating when malware is executed and creates a new WMI Event Subscription for persistence. See [here](https://www.elastic.co/security-labs/hunting-for-persistence-using-elastic-security-part-1) for more information.
+
 **DeviceEvents <br />**
 **| where ActionType contains "WmiBindEventFilterToConsumer" or ActionType contains "EventConsumer" <br />**
+
+## Atrifacts
+
+Check the below for mof file creation.
+
+**C:\Windows\System32\wbem\*.mof <br />**
