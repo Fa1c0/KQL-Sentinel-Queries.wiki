@@ -128,6 +128,9 @@ Check the below reg key for suspicious services.
 
 # WMI Event Subscription
 
-**DeviceProcessEvents <br />**
-**| where InitiatingProcessFileName contains "wmic.exe" <br />**
-**| where ProcessCommandLine has_any("ActiveScriptEventConsumer","CommandLineEventConsumer") <br />**
+Windows Management Instrumentation can be used to maintain persistence by executing content triggered by event subscription. A malicious payload can be executed when a defined event occurs. The execution is proxied by WmiPrvSe.exe. The below query checks for malicious WMI Event Subscription creation, Event ID 5861. For more information see [MITRE](https://attack.mitre.org/techniques/T1546/003/).
+
+## WMI Event Creation
+
+**DeviceEvents <br />**
+**| where ActionType contains "WmiBindEventFilterToConsumer" or ActionType contains "EventConsumer" <br />**
