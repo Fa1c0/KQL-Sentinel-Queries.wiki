@@ -82,9 +82,27 @@ Java files can also be executed using Rundll32, this query searches for these.
 **| where ProcessCommandLine startswith "rundll32 javascript" <br />**
 **| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
 
-## Visual Basic
+# Visual Basic
 
-Description of how powershell can be abused.
+Visual basic can be used by attackers for execution of payloads or malicious commands. The language is considered legacy and no longer developed but was created with interoperability in mind. For procedure examples see [MITRE](https://attack.mitre.org/techniques/T1059/005/).
+
+We can look for either wscript.exe or cscript.exe.
 
 **DeviceProcessEvents <br />**
-**//| where DeviceName contains ""// Hostname that you are investigating here <br />**
+**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
+**| where ProcessCommandLine startswith "wscript.exe" or  ProcessCommandLine startswith "cscript.exe" <br />**
+**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+
+This query looks for dll load of vbscript.dll.
+
+DeviceImageLoadEvents
+** | where FileName == 'vbscript.dll' <br />**
+**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
+
+## Artifacts
+
+We can search the logs for any related files.
+
+DeviceFileEvents
+**| where FileName has_any (".vb",".vbs",".js") <br />**
+**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
