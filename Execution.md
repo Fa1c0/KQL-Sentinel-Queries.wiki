@@ -21,4 +21,11 @@ Description of how powershell can be abused.
 Description of how powershell can be abused.
 
 **DeviceProcessEvents <br />**
+**//| where DeviceName contains ""// Hostname that you are investigating here <br />*
+
+## Visual Basic
+
+Description of how powershell can be abused.
+
+**DeviceProcessEvents <br />**
 **//| where DeviceName contains ""// Hostname that you are investigating here <br />**
