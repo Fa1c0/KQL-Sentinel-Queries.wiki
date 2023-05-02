@@ -2,7 +2,7 @@
 
 Execution refers to the ability of an attacker to execute code on the target system. Below are some of the most common but this is by far not a complete list. For more information see [MITRE](https://attack.mitre.org/techniques/T1059/).
 
-## PowerShell
+# PowerShell
 
 PowerShell is used commonly for execution on Windows systems, where it is included as part of the OS. In addition to executing code, PS (PowerShell) can be used to download items from the internet or obfuscate payloads a Base64. PS has been used to create a number of offensive tools, including PowerSploit and EmpireC2. For procedure examples see [MITRE](https://attack.mitre.org/techniques/T1059/001/).
 
@@ -31,7 +31,7 @@ User PS history can be found here: <br />
 Transactional logging data can be found here: <br />
 **HKLM\SOFTWARE\Policies\Microsoft\Powershell\Transcription\OutputDirectory <br />**
 
-## MSHTA
+# MSHTA
 
 Mshta.exe can be used to download files or execute malicious .hta files. HTA applications are rarely today in enterprise environments and their use is anomalous. They are on occasion used for legacy or bespoke applications within organisations. For a list of LOLBin examples please see [LOLBAS](https://lolbas-project.github.io/lolbas/Binaries/Mshta/).
 
@@ -57,7 +57,7 @@ We can search for .hta files using this query.
 **| where FileName hassuffix ".hta" <br />**
 **//| where DeviceName contains ""// Hostname that you are investigating here <br />**
 
-## Rundll32
+# Rundll32
 
 Rundll32.exe can be used by attackers to execute malicious dll's per [MITRE](https://attack.mitre.org/techniques/T1218/011/). It is also considered a LOLBin, for further information see [LOLBAS](https://lolbas-project.github.io/lolbas/Binaries/Rundll32/).
 
