@@ -59,10 +59,28 @@ We can search for .hta files using this query.
 
 ## Rundll32
 
-Description of how powershell can be abused.
+Rundll32.exe can be used by attackers to execute malicious dll's per [MITRE](https://attack.mitre.org/techniques/T1218/011/). It is also considered a LOLBin, for further information see [LOLBAS](https://lolbas-project.github.io/lolbas/Binaries/Rundll32/).
+
+Using this query we can look for .dll file execution.
 
 **DeviceProcessEvents <br />**
-**//| where DeviceName contains ""// Hostname that you are investigating here <br />*
+**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
+**| where ProcessCommandLine startswith "rundll32" <br />**
+**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+
+This will look for .dlls executed from a SMB share.
+
+**DeviceProcessEvents <br />**
+**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
+**| where ProcessCommandLine startswith "rundll32 \\\\" <br />**
+**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+
+Java files can also be executed using Rundll32, this query searches for these.
+
+**DeviceProcessEvents <br />**
+**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
+**| where ProcessCommandLine startswith "rundll32 javascript" <br />**
+**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
 
 ## Visual Basic
 
