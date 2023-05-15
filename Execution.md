@@ -23,13 +23,13 @@ Commands might also be ran from the PS integrated scripting environment.
 ## Artifacts
 
 Event logs can be parsed from PS using: <br />
-**get-eventlog -LogName 'Windows PowerShell' <br />**
+`get-eventlog -LogName 'Windows PowerShell'` <br />
 
 User PS history can be found here: <br />
-**C:\Users\[username]\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt <br />**
+`C:\Users\[username]\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt` <br />
 
 Transactional logging data can be found here: <br />
-**HKLM\SOFTWARE\Policies\Microsoft\Powershell\Transcription\OutputDirectory <br />**
+`HKLM\SOFTWARE\Policies\Microsoft\Powershell\Transcription\OutputDirectory` <br />
 
 # MSHTA
 
@@ -37,25 +37,25 @@ Mshta.exe can be used to download files or execute malicious .hta files. HTA app
 
 The following looks for execution of an MSHTA file.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine contains "mshta.exe" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine contains "mshta.exe"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 This query looks for MSHTA file download.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine contains "mshta.exe http" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine contains "mshta.exe http"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 ## Artifacts
 
 We can search for .hta files using this query.
 
-**DeviceFileEvents <br />**
-**| where FileName hassuffix ".hta" <br />**
-**//| where DeviceName contains ""// Hostname that you are investigating here <br />**
+`DeviceFileEvents` <br />
+`| where FileName hassuffix ".hta"` <br />
+`//| where DeviceName contains ""// Hostname that you are investigating here` <br />
 
 # Rundll32
 
@@ -63,24 +63,24 @@ Rundll32.exe can be used by attackers to execute malicious dll's per [MITRE](htt
 
 Using this query we can look for .dll file execution.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine startswith "rundll32" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine startswith "rundll32"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 This will look for .dlls executed from a SMB share.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine startswith "rundll32 \\\\" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine startswith "rundll32 \\\\"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 Java files can also be executed using Rundll32, this query searches for these.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine startswith "rundll32 javascript" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine startswith "rundll32 javascript"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 # Visual Basic
 
@@ -88,21 +88,21 @@ Visual basic can be used by attackers for execution of payloads or malicious com
 
 We can look for either wscript.exe or cscript.exe.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine startswith "wscript.exe" or  ProcessCommandLine startswith "cscript.exe" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine startswith "wscript.exe" or  ProcessCommandLine startswith "cscript.exe"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 This query looks for dll load of vbscript.dll.
 
-DeviceImageLoadEvents
-** | where FileName == 'vbscript.dll' <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
+`DeviceImageLoadEvents` <br />
+`| where FileName == 'vbscript.dll'` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 
 ## Artifacts
 
 We can search the logs for any related files.
 
-DeviceFileEvents
-**| where FileName has_any (".vb",".vbs",".js") <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
+`DeviceFileEvents` <br />
+`| where FileName has_any (".vb",".vbs",".js")` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
