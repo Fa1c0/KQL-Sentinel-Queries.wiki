@@ -16,10 +16,10 @@ The below query lists inbound RDP connections for a device.
 This query lists outbound RDP connections made by a device.
 
 `DeviceNetworkEvents <br />**`
-`| where RemotePort == "3389" <br />**`
+`| where RemotePort == "3389" `<br />
 `| where InitiatingProcessVersionInfoFileDescription == "Remote Desktop Connection" <br />`
-`// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />** <br />`
-`| distinct TimeGenerated, InitiatingProcessAccountUpn, DeviceName, RemoteIP,RemoteUrl <br />`
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />`
+`| distinct TimeGenerated, InitiatingProcessAccountUpn, DeviceName, RemoteIP,RemoteUrl` <br />
 
 # WMI
 
