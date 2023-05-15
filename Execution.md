@@ -8,17 +8,17 @@ PowerShell is used commonly for execution on Windows systems, where it is includ
 
 The below query returns PS process command lines.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine startswith "powershell.exe" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine startswith "powershell.exe"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 Commands might also be ran from the PS integrated scripting environment.
 
-**DeviceProcessEvents <br />**
-**// | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| where ProcessCommandLine contains "PowerShell_ISE.exe" <br />**
-**| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| where ProcessCommandLine contains "PowerShell_ISE.exe"` <br />
+`| distinct TimeGenerated,  InitiatingProcessFileName, InitiatingProcessAccountName, DeviceName, ProcessCommandLine` <br />
 
 ## Artifacts
 
