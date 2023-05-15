@@ -68,40 +68,40 @@ Attackers can achieve persistence by using a registry run key to execute a progr
 
 The below query will detect Registry keys being added. Due to the volume of data returned it is best to specify a target machine.
 
-**DeviceRegistryEvents <br />**
-**//| where DeviceName contains "" // Host name that you are investigating here <br />**
-**| where ActionType contains "RegistryValueSet" <br />**
-**| where RegistryKey contains "CurrentVersion\\Run" <br />**
-**| where RegistryKey !contains "CurrentVersion\\RunOnce" <br />**
-**| distinct TimeGenerated,InitiatingProcessAccountName,RegistryValueData,RegistryKey <br />**
+`DeviceRegistryEvents` <br />
+`//| where DeviceName contains "" // Host name that you are investigating here` <br />
+`| where ActionType contains "RegistryValueSet"` <br />
+`| where RegistryKey contains "CurrentVersion\\Run"` <br />
+`| where RegistryKey !contains "CurrentVersion\\RunOnce"` <br />
+`| distinct TimeGenerated,InitiatingProcessAccountName,RegistryValueData,RegistryKey` <br />
 
 
 ## Artifacts
 
 The Startup folder will contain programs set to start on log on.
 
-**C:\Users\$username\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\ <br />**
+`C:\Users\$username\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\` <br />
 
 The below registry locations store Windows run keys, note they can be for either the user or machine.
 
-**HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run <br />**
-**HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnce <br />**
-**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run <br />**
-**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunOnce <br />**
+`HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run` <br />
+`HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnce` <br />
+`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` <br />
+`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunOnce` <br />
 
 These can be used to specify startup folder files for persistence.
 
-**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders <br />**
-**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders <br />**
-**HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders <br />**
-**HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders <br />**
+`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders` <br />
+`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders` <br />
+`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders` <br />
+`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders` <br />
 
 Lastly, the below can be used to specify service startup automatically on boot.
 
-**HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce <br />**
-**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce <br />**
-**HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunServices <br />**
-**HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServices <br />**
+`HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce` <br />
+`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce` <br />
+`HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunServices` <br />
+`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServices` <br />
 
 # Windows Service
 
@@ -111,20 +111,20 @@ Attackers can leverage services as a way to maintain persistence. By modifying e
 
 We can monitor for the creation services, for further details check [Microsoft](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4697).
 
-DeviceEvents
-**//| where DeviceName contains "" // Host name that you are investigating here <br />**
-**| where ActionType contains "ServiceInstalled" <br />**
-**| extend ServiceType_ = tostring(AdditionalFields.ServiceType) <br />**
-**| extend ServiceStartType_ = tostring(AdditionalFields.ServiceStartType) <br />**
-**| extend ServiceName_ = tostring(AdditionalFields.ServiceName) <br />**
-**| extend ServiceAccount_ = tostring(AdditionalFields.ServiceAccount) <br />**
-**| distinct TimeGenerated,DeviceName,ServiceAccount_,ServiceName_,ServiceType_,ServiceStartType_ <br />**
+`DeviceEvents` <br />
+`//| where DeviceName contains "" // Host name that you are investigating here` <br />
+`| where ActionType contains "ServiceInstalled"` <br />
+`| extend ServiceType_ = tostring(AdditionalFields.ServiceType)` <br />
+`| extend ServiceStartType_ = tostring(AdditionalFields.ServiceStartType)` <br />
+`| extend ServiceName_ = tostring(AdditionalFields.ServiceName)` <br />
+`| extend ServiceAccount_ = tostring(AdditionalFields.ServiceAccount)` <br />
+`| distinct TimeGenerated,DeviceName,ServiceAccount_,ServiceName_,ServiceType_,ServiceStartType_` <br />
 
 ## Artifacts
 
 Check the below reg key for suspicious services.
 
-**HKLM\SYSTEM\CurrentControlSet\Services <br />**
+`HKLM\SYSTEM\CurrentControlSet\Services` <br />
 
 # WMI Event Subscription
 
@@ -134,11 +134,11 @@ Windows Management Instrumentation can be used to maintain persistence by execut
 
 The query matches when a WMI EventFilter, EventConsumer, and FilterToConsumer binding are created by, indicating when malware is executed and creates a new WMI Event Subscription for persistence. See [here](https://www.elastic.co/security-labs/hunting-for-persistence-using-elastic-security-part-1) for more information.
 
-**DeviceEvents <br />**
-**| where ActionType contains "WmiBindEventFilterToConsumer" or ActionType contains "EventConsumer" <br />**
+`DeviceEvents` <br />
+`| where ActionType contains "WmiBindEventFilterToConsumer" or ActionType contains "EventConsumer"` <br />
 
 ## Atrifacts
 
 Check the below for mof file creation.
 
-**C:\Windows\System32\wbem\*.mof <br />**
+`C:\Windows\System32\wbem\*.mof` <br />
