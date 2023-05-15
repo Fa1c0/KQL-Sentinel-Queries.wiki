@@ -57,8 +57,8 @@ The schtask ultility is used to create or edit a job either locally or on a remo
 
 Job files for scheduled tasks can be found in:<br />
 
-**C:\Windows\Tasks\ <br />**
-**C:\Windows\System32\Tasks\ <br />**
+`C:\Windows\Tasks\` <br />
+`C:\Windows\System32\Tasks\` <br />
 
 # Reg Run Keys & Startup Folder
 
