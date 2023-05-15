@@ -14,44 +14,44 @@ taskeng.exe {​​GUID}​​ [User SID]:[Domain]\[User Name] :[Options] <br />
 
 This query will return the process command line. <br />
 
-**DeviceProcessEvents <br />**
-**//| where DeviceName contains ""// Hostname that you are investigating here <br />**
-**| where ProcessCommandLine contains "taskeng.exe" <br />**
-**| distinct TimeGenerated,AccountName,FolderPath,ProcessCommandLine <br />**
-**// taskeng.exe {​​​​​GUID}​​​​​ [User SID]:[Domain]\[User Name] :[Options] <br />**
+`DeviceProcessEvents` <br />
+`//| where DeviceName contains ""// Hostname that you are investigating here` <br />
+`| where ProcessCommandLine contains "taskeng.exe"` <br />
+`| distinct TimeGenerated,AccountName,FolderPath,ProcessCommandLine` <br />
+`// taskeng.exe {​​​​​GUID}​​​​​ [User SID]:[Domain]\[User Name] :[Options]` <br />
 
 Alternatively we can search for logs where taskeng.exe is the parent process file.
 
-**DeviceProcessEvents <br />**
-**//| where DeviceName contains ""// Hostname that you are investigating here <br />**
-**| where InitiatingProcessParentFileName contains "taskeng.exe" <br />**
-**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+`DeviceProcessEvents` <br />
+`//| where DeviceName contains ""// Hostname that you are investigating here` <br />
+`| where InitiatingProcessParentFileName contains "taskeng.exe"` <br />
+`| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine` <br />
 
 
 ## Svchost.exe
 
 From Windows 10 ver 1511 tasks are run by svchost.exe, this is responsible for the Task Scheduler service. Each time a task runs the exec is a child of _svchost.exe -k netsvcs -p -s Schedule_. We therefore search for processes that have this as their parent process (the flags must match exactly). <br />
 
-**DeviceProcessEvents <br />**
-**//| where DeviceName contains "" // Host name that you are investigating here <br />**
-**| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p" <br />**
-**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+`DeviceProcessEvents` \<br />
+`//| where DeviceName contains "" // Host name that you are investigating here` <br />
+`| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p"` <br />
+`| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine` <br />
 
-**// Win 10 ver 1703 > <br />**
-**DeviceProcessEvents <br />**
-**//| where DeviceName contains "" // Host name that you are investigating here <br />**
-**| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p -s Schedule" <br />**
-**| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine <br />**
+`// Win 10 ver 1703 >` <br />
+`DeviceProcessEvents` <br />
+`//| where DeviceName contains "" // Host name that you are investigating here` <br />
+`| where  InitiatingProcessCommandLine contains "svchost.exe -k netsvcs -p -s Schedule"` <br />
+`| distinct TimeGenerated,DeviceName,AccountName,FolderPath,ProcessCommandLine` <br />
 
 ## Schtasks Create
 
 The schtask ultility is used to create or edit a job either locally or on a remote computer. Microsoft provide a full list of the syntax  [here.](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) We are specifically looking for the /create parameter, where a task has been created from the command line and not via the GUI. Per MITRE'S [description](https://attack.mitre.org/techniques/T1053/005/) of sub technique T1035, schtask can be used for persistence, lateral movement or to run a process as another user. For Sentinel KQL we are specifially interested in looking for schtask scheduling tasks with /create. <br />
 
-**DeviceProcessEvents <br />**
-**//| where DeviceName contains "" // Host name that you are investigating here <br />**
-**| where  InitiatingProcessCommandLine contains "schtasks.exe /create" <br />**
-**| distinct TimeGenerated,DeviceName,AccountName,InitiatingProcessCommandLine,ProcessCommandLine <br />**
-**// Syntax: schtasks /create /sc <scheduletype> /tn <taskname> /tr <taskrun> [/s <computer> [/u [<domain>\]<user> [/p <password>]]] [/ru {[<domain>\]<user> | system}] [/rp <password>] [/mo <modifier>] [/d <day>[,<day>...] | *] [/m <month>[,<month>...]] [/i <idletime>] [/st <starttime>] [/ri <interval>] [/rl <level>] [{/et <endtime> | /du <duration>} [/k]] [/sd <startdate>] [/ed <enddate>] [/it] [/np] [/z] [/f] <br />**
+`DeviceProcessEvents` <br />
+`//| where DeviceName contains "" // Host name that you are investigating here` <br />
+`| where  InitiatingProcessCommandLine contains "schtasks.exe /create"` <br />
+`| distinct TimeGenerated,DeviceName,AccountName,InitiatingProcessCommandLine,ProcessCommandLine <br />
+`// Syntax: schtasks /create /sc <scheduletype> /tn <taskname> /tr <taskrun> [/s <computer> [/u [<domain>\]<user> [/p <password>]]] [/ru {[<domain>\]<user> | system}] [/rp <password>] [/mo <modifier>] [/d <day>[,<day>...] | *] [/m <month>[,<month>...]] [/i <idletime>] [/st <starttime>] [/ri <interval>] [/rl <level>] [{/et <endtime> | /du <duration>} [/k]] [/sd <startdate>] [/ed <enddate>] [/it] [/np] [/z] [/f]` <br />
 
 ## Artifacts
 
