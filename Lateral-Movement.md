@@ -1,4 +1,4 @@
-# Lateral Movement
+``# Lateral Movement
 
 Lateral movement refers to an attacker being able to pivot within a compromised network through systems and accounts. This includes the use of remote management tools and protocols. For more information see [MITRE](https://attack.mitre.org/tactics/TA0008/).
 
@@ -8,10 +8,10 @@ The remote desktop protocol can be used by attackers to remote onto Windows devi
 
 The below query lists inbound RDP connections for a device.
 
-**DeviceNetworkEvents <br />**
-**| where LocalPort == "3389" <br />**           
-** // | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**
-**| distinct TimeGenerated, DeviceName, RemoteIP <br />**
+`**DeviceNetworkEvents <br />**`
+`**| where LocalPort == "3389" <br />**           `
+`** // | where DeviceName =='DeviceNameHere' // Enter target devicename here <br />**`
+`**| distinct TimeGenerated, DeviceName, RemoteIP <br />**`
 
 This query lists outbound RDP connections made by a device.
 
