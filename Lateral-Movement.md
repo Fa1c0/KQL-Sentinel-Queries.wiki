@@ -69,7 +69,7 @@ Outbound WMI via WinRM (HTTP).
 
 `DeviceNetworkEvents` <br />
 `| where RemotePort == "5985" ` <br />
-`| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe")` <br />
+`| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe","wsmprovhost.exe")` <br />
 `| where LocalIP <> "127.0.0.1"` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
@@ -78,7 +78,7 @@ Outbound WMI via WinRM (HTTPS).
 
 `DeviceNetworkEvents` <br />
 `| where RemotePort == "5986" ` <br />
-`| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe")` <br />
+`| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe","wsmprovhost.exe")` <br />
 `| where LocalIP <> "127.0.0.1"` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
@@ -90,6 +90,8 @@ Search Device Processes for WMI.
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,InitiatingProcessParentFileName,InitiatingProcessVersionInfoOriginalFileName,InitiatingProcessCommandLine` <br />
 
-# Windows Remoting
+# Windows PowerShell Remoting
+
+`powershell.exe Cmdline = *-CompluterName* | *Enter-PSSession*`
 
 # Remote Services: SMB/Windows Admin Shares
