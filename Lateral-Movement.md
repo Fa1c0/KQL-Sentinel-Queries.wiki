@@ -35,13 +35,37 @@ Windows Management Instrumentation can be used to execute malicious code either 
 Inbound WMI via DCOM.
 
 `DeviceNetworkEvents` <br />
+`| where LocalPort == "135"` <br />
+`| where LocalIP <> "127.0.0.1"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
+
+Inbound WMI via WinRM (HTTP).
+
+`DeviceNetworkEvents` <br />
+`| where LocalPort == "5985"` <br />
+`| where LocalIP <> "127.0.0.1"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
+
+Inbound WMI via WinRM (HTTPS).
+
+`DeviceNetworkEvents` <br />
+`| where LocalPort == "5986"` <br />
+`| where LocalIP <> "127.0.0.1"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
+
+Outbound WMI via DCOM.
+
+`DeviceNetworkEvents` <br />
 `| where RemotePort == "135"` <br />
 `| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe")` <br />
 `| where LocalIP <> "127.0.0.1"` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
 
-Inbound WMI via WinRM (HTTP).
+Outbound WMI via WinRM (http).
 
 `DeviceNetworkEvents` <br />
 `| where RemotePort == "5985" ` <br />
@@ -50,7 +74,7 @@ Inbound WMI via WinRM (HTTP).
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
 
-Inbound WMI via WinRM (HTTPS).
+Outbound WMI via WinRM (https).
 
 `DeviceNetworkEvents` <br />
 `| where RemotePort == "5986" ` <br />
@@ -58,10 +82,6 @@ Inbound WMI via WinRM (HTTPS).
 `| where LocalIP <> "127.0.0.1"` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
-
-Outbound WMI via DCOM.
-
-Outbound WMI via WinRM.
 
 # Windows Remoting
 
