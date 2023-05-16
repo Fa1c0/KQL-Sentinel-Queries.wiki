@@ -30,6 +30,39 @@ We can also check for logon type 10 in security logs.
 
 # WMI
 
+Windows Management Instrumentation can be used to execute malicious code either locally or remotely on the Windows operating system. Besides local access, remote access is provided by remote services such as WinRM or DCOM. For more information see [T1047](https://attack.mitre.org/techniques/T1047/).
+
+Inbound WMI via DCOM.
+
+`DeviceNetworkEvents` <br />
+`| where RemotePort == "135"` <br />
+`| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe")` <br />
+`| where LocalIP <> "127.0.0.1"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
+
+Inbound WMI via WinRM (HTTP).
+
+`DeviceNetworkEvents` <br />
+`| where RemotePort == "5985" ` <br />
+`| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe")` <br />
+`| where LocalIP <> "127.0.0.1"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
+
+Inbound WMI via WinRM (HTTPS).
+
+`DeviceNetworkEvents` <br />
+`| where RemotePort == "5986" ` <br />
+`| where InitiatingProcessFileName has_any ("wmiprvse.exe","wmic.exe")` <br />
+`| where LocalIP <> "127.0.0.1"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP,RemoteUrl,InitiatingProcessCommandLine` <br />
+
+Outbound WMI via DCOM.
+
+Outbound WMI via WinRM.
+
 # Windows Remoting
 
 # Remote Services: SMB/Windows Admin Shares
