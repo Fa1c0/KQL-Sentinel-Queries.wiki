@@ -84,7 +84,7 @@ Outbound WMI via WinRM (HTTPS).
 
 Search Device Processes for WMI.
 
-`DeviceProcessEvents`
+`DeviceProcessEvents` <br />
 `| where ProcessCommandLine has_any ("wmiprvse.exe","wmic.exe")` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,InitiatingProcessParentFileName,InitiatingProcessVersionInfoOriginalFileName,InitiatingProcessCommandLine` <br />
