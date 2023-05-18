@@ -100,7 +100,7 @@ Attackers can use SMB shares to move laterally throughout a network by transferr
 The below query looks for outbound SMB network connections from an endpoint.
 
 `DeviceNetworkEvents` <br />
-`| where RemotePort == "445"` ` <br />
+`| where RemotePort == "445"` <br />
 `| where AdditionalFields.SignatureName == "SMB_Client"` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,DeviceName,RemoteIP` <br />
