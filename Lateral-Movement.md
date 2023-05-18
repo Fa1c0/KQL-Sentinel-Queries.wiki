@@ -108,7 +108,7 @@ The below query looks for outbound SMB network connections from an endpoint.
 
 This looks for inbound SMB network connections on an endpoint.
 
-`DeviceNetworkEvents` ` <br />
+`DeviceNetworkEvents` <br />
 `| where LocalPort == "445"` <br />
 `| where AdditionalFields.SignatureName == "SMB_Client"` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
@@ -116,7 +116,7 @@ This looks for inbound SMB network connections on an endpoint.
 
 The below looks for device file events where the file is located in a share.
 
-`DeviceFileEvents` ` <br />
+`DeviceFileEvents` <br />
 `| where FolderPath contains "\\\\"` <br />
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,ActionType,DeviceName,InitiatingProcessAccountName,FolderPath` <br />
