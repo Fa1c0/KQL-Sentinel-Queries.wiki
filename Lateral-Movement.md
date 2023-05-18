@@ -121,7 +121,12 @@ The below looks for device file events where the file is located in a share.
 `// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
 `| distinct TimeGenerated,ActionType,DeviceName,InitiatingProcessAccountName,FolderPath` <br />
 
+We can also check security events for SMB related logon events.
 
+`SecurityEvent` <br />
+`| where EventID == "4624"` <br />
+`| where LogonType == "5"` <br />
+`| distinct TimeGenerated,Computer` <br />
 
 
 
