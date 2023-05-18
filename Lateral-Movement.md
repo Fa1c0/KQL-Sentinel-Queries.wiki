@@ -18,7 +18,6 @@ This query lists outbound RDP connections made by a device.
 `DeviceNetworkEvents`<br />
 `| where RemotePort == "3389" `<br />
 `| where InitiatingProcessVersionInfoFileDescription == "Remote Desktop Connection"` <br />
-
 `| distinct TimeGenerated, InitiatingProcessAccountUpn, DeviceName, RemoteIP,RemoteUrl` <br />
 
 We can also check for logon type 10 in security logs.
