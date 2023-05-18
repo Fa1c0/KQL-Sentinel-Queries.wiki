@@ -95,3 +95,33 @@ Search Device Processes for WMI.
 `powershell.exe Cmdline = *-CompluterName* | *Enter-PSSession*`
 
 # Remote Services: SMB/Windows Admin Shares
+
+Attackers can use SMB shares to move laterally throughout a network by transferring files or executing malicious code via remote execution. For more information see [MITRE](https://attack.mitre.org/techniques/T1021/002/).
+
+The below query looks for outbound SMB network connections from an endpoint.
+
+`DeviceNetworkEvents`
+`| where RemotePort == "445"` <br />
+`| where AdditionalFields.SignatureName == "SMB_Client"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP` <br />
+
+This looks for inbound SMB network connections on an endpoint.
+
+`DeviceNetworkEvents`
+`| where LocalPort == "445"` <br />
+`| where AdditionalFields.SignatureName == "SMB_Client"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,DeviceName,RemoteIP` <br />
+
+The below looks for device file events where the file is located in a share.
+
+`DeviceFileEvents`
+`| where FolderPath contains "\\\\"` <br />
+`// | where DeviceName =='DeviceNameHere' // Enter target devicename here` <br />
+`| distinct TimeGenerated,ActionType,DeviceName,InitiatingProcessAccountName,FolderPath` <br />
+
+
+
+
+
